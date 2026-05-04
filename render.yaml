@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: tranchi-ai-setter
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn tranchi_server:app --bind 0.0.0.0:$PORT --workers 1 --threads 8 --timeout 120
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: BLOOIO_API_KEY
+        sync: false
+      - key: GHL_API_KEY
+        sync: false
+      - key: GHL_CALENDAR_ID
+        value: l8S0FxBqnRFJY1CXQqrr
+      - key: GHL_LOCATION_ID
+        value: sXAvXUKpaePasaiX4etS
+      - key: PYTHON_VERSION
+        value: "3.11"
+    disk:
+      name: tranchi-data
+      mountPath: /data
+      sizeGB: 1
